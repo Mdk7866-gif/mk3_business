@@ -1,5 +1,6 @@
 import { PhoneIcon } from "@/components/ContactActions";
 import ProductCard from "@/components/ProductCard";
+import QuotationDownload from "@/components/QuotationDownload";
 import { business, contact } from "@/data/business";
 import { products } from "@/data/products";
 
@@ -65,12 +66,7 @@ export default function QuotationPage() {
         </section>
       </main>
 
-      <a className="quotation-download" href="/documents/quotation.pdf" download="quotation.pdf">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4" />
-        </svg>
-        <span>Download PDF</span>
-      </a>
+      <QuotationDownload />
     </>
   );
 }

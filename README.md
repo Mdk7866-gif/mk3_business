@@ -6,7 +6,7 @@
 
 **Catalogue cards:** Show the inline photo, item number, service name, and price. Photos are not clickable and there is no enlargement dialog. Extra descriptive copy stays hidden until the user provides the details they want displayed.
 
-**Scope:** Frontend only. No backend, database, Supabase, auth, admin, personalized quotation, or e-commerce. The catalogue is pre-rendered; only the photo loading and error states need custom client-side JS.
+**Scope:** Frontend only. No backend, database, Supabase, auth, admin, personalized quotation, or e-commerce. The catalogue is pre-rendered; custom client-side JS is limited to photo loading/error states and PDF download feedback.
 
 **Photos:** All 21 cards use local illustrative 4:3 WebP photos generated with Grok Imagine Image 2.0. They are service references, not completed projects, and the page says so. Original JPEGs remain in ignored `work/source-images/`. Public files are 1040×780 WebP and are 72–96% smaller than those sources (rounded). Generator watermarks were removed by cropping the corner before encoding.
 
@@ -28,9 +28,10 @@ npm start        # Serve a completed production build
 
 Initialized with Next.js App Router, TypeScript, Tailwind CSS, ESLint, and Turbopack. See [Next.js setup](https://nextjs.org/docs/app/getting-started/installation).
 
-**Verification:** Lint and the production build passed. All 21 IDs, titles, and INR rates were checked against the supplied table. Chromium checks at 320, 390, and 1440 px verified the fixed icon stack, contact URLs, and removal of the quotation number and date. All 21 photos render inline with no enlargement controls or dialogs. The PDF download was tested at 320, 390, and 1440 px; the redacted file retains all 21 rates and contains no bank or standalone PAN fields.
+**Verification:** Lint and the production build passed. All 21 IDs, titles, and INR rates were checked against the supplied table. Chromium checks at 320, 390, and 1440 px verified the fixed icon stack, contact URLs, and removal of the quotation number and date. All 21 photos render inline with no enlargement controls or dialogs. PDF placement was tested at 320, 390, and 1440 px. A Chromium test with a delayed request and a simulated failure verified loading feedback, reduced motion, duplicate-click prevention, download confirmation, retry, and the no-JavaScript fallback. The redacted file retains all 21 rates and contains no bank or standalone PAN fields.
 
 - `src/app/page.tsx` redirects `/` to `/quotation`; `src/app/quotation/page.tsx` renders the header, catalogue, terms, and PDF download link.
+- `src/components/QuotationDownload.tsx` shows a spinner and **Preparing PDF…** during the download request, prevents duplicate clicks during loading, and shows **Download started** or **Retry download** with a screen-reader announcement. The underlying link still downloads the file without JavaScript.
 - `public/documents/quotation.pdf` is the redacted public PDF. Screen replacements for bank/PAN details and remove them from the PDF itself rather than covering them with an overlay.
 - `src/app/layout.tsx` mounts reusable floating contact links; `src/app/globals.css` holds Tailwind and responsive catalogue styles.
 - `src/data/products.ts` contains `id`, `name`, `description`, `rateInr`, nullable `unit` (`null` if unknown), and `image` (`null` if unavailable). Local WebP images require alt text.
