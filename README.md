@@ -4,6 +4,8 @@
 
 **Status:** `/` redirects to `/quotation`. The page shows all 21 numbered rate lines for **MUSTAK ISHAMOHAMMAD KHAN**, the two quotation terms, and the supplied business details (including GSTIN). All four Patta Reiling entries retain their separate prices. No quotation number or date is displayed on the web page. A fixed **Download PDF** button at the lower left downloads a public copy of the original quotation, which keeps its number, date, and rate table but removes the bank and standalone PAN details and the external verification QR/link. The original file in Downloads is unchanged. Site-wide, icon-only WhatsApp and call buttons are fixed at the lower right, stacked with WhatsApp above Phone, like the Mehendi demo. Both use **+91 9979174216**.
 
+**Catalogue cards:** Show the photo, item number, service name, and price. Extra descriptive copy stays hidden until the user provides the details they want displayed.
+
 **Scope:** Frontend only. No backend, database, Supabase, auth, admin, personalized quotation, or e-commerce. The catalogue is pre-rendered; only the photo loading and dialog UI needs custom client-side JS.
 
 **Photos:** All 21 cards use local illustrative 4:3 WebP photos generated with Grok Imagine Image 2.0. They are service references, not completed projects, and the page says so. Original JPEGs remain in ignored `work/source-images/`. Public files are 1040×780 WebP and are 72–96% smaller than those sources (rounded). Generator watermarks were removed by cropping the corner before encoding.

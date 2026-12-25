@@ -14,7 +14,6 @@ export default function ProductCard({ product, eager }: { product: Product; eage
       <div className="product-copy">
         <span className="product-number">Item {String(product.id).padStart(2, "0")}</span>
         <h3>{product.name}</h3>
-        <p>{product.description}</p>
         <div className="product-rate">
           <strong>{inr.format(product.rateInr)}</strong>
           {product.unit && <span> / {product.unit}</span>}
