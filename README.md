@@ -4,9 +4,9 @@
 
 **Status:** `/` redirects to `/quotation`. The page shows all 21 numbered rate lines for **MUSTAK ISHAMOHAMMAD KHAN**, the two quotation terms, and the supplied business details (including GSTIN). All four Patta Reiling entries retain their separate prices. No quotation number or date is displayed on the web page. A fixed, dark-green **Download PDF** button with a white label and icon at the lower left downloads a public copy of the original quotation, which keeps its number, date, and rate table but removes the bank and standalone PAN details and the external verification QR/link. The original file in Downloads is unchanged. Site-wide, icon-only WhatsApp and call buttons are fixed at the lower right, stacked with WhatsApp above Phone, like the Mehendi demo. Both use **+91 9979174216**.
 
-**Catalogue cards:** Show the photo, item number, service name, and price. Extra descriptive copy stays hidden until the user provides the details they want displayed.
+**Catalogue cards:** Show the inline photo, item number, service name, and price. Photos are not clickable and there is no enlargement dialog. Extra descriptive copy stays hidden until the user provides the details they want displayed.
 
-**Scope:** Frontend only. No backend, database, Supabase, auth, admin, personalized quotation, or e-commerce. The catalogue is pre-rendered; only the photo loading and dialog UI needs custom client-side JS.
+**Scope:** Frontend only. No backend, database, Supabase, auth, admin, personalized quotation, or e-commerce. The catalogue is pre-rendered; only the photo loading and error states need custom client-side JS.
 
 **Photos:** All 21 cards use local illustrative 4:3 WebP photos generated with Grok Imagine Image 2.0. They are service references, not completed projects, and the page says so. Original JPEGs remain in ignored `work/source-images/`. Public files are 1040×780 WebP and are 72–96% smaller than those sources (rounded). Generator watermarks were removed by cropping the corner before encoding.
 
@@ -28,14 +28,14 @@ npm start        # Serve a completed production build
 
 Initialized with Next.js App Router, TypeScript, Tailwind CSS, ESLint, and Turbopack. See [Next.js setup](https://nextjs.org/docs/app/getting-started/installation).
 
-**Verification:** Lint and the production build passed. All 21 IDs, titles, and INR rates were checked against the supplied table. Chromium checks at 320, 390, and 1440 px verified the fixed icon stack, contact URLs, and removal of the quotation number and date. Photo loading, enlargement, and keyboard dismissal were verified with the generated catalogue images. The PDF download was tested at 320, 390, and 1440 px; the redacted file retains all 21 rates and contains no bank or standalone PAN fields.
+**Verification:** Lint and the production build passed. All 21 IDs, titles, and INR rates were checked against the supplied table. Chromium checks at 320, 390, and 1440 px verified the fixed icon stack, contact URLs, and removal of the quotation number and date. All 21 photos render inline with no enlargement controls or dialogs. The PDF download was tested at 320, 390, and 1440 px; the redacted file retains all 21 rates and contains no bank or standalone PAN fields.
 
 - `src/app/page.tsx` redirects `/` to `/quotation`; `src/app/quotation/page.tsx` renders the header, catalogue, terms, and PDF download link.
 - `public/documents/quotation.pdf` is the redacted public PDF. Screen replacements for bank/PAN details and remove them from the PDF itself rather than covering them with an overlay.
 - `src/app/layout.tsx` mounts reusable floating contact links; `src/app/globals.css` holds Tailwind and responsive catalogue styles.
-- `src/data/products.ts` contains `id`, `name`, `description`, `rateInr`, nullable `unit` (`null` if unknown), and `image` (`null` if unavailable). Local WebP images require alt text and can reference a separate enlarged WebP.
+- `src/data/products.ts` contains `id`, `name`, `description`, `rateInr`, nullable `unit` (`null` if unknown), and `image` (`null` if unavailable). Local WebP images require alt text.
 - `src/data/business.ts` is the source for the business name, tagline, address, email, GSTIN, shared call/WhatsApp number, and terms. The WhatsApp message asks about catalogue services and rates.
-- `src/components/` holds the card, photo dialog, contact UI, and reusable WhatsApp SVG.
+- `src/components/` holds the card, inline photo, contact UI, and reusable WhatsApp SVG.
 - `public/images/products/` holds the 21 optimized WebP files referenced by `products.ts`. `work/source-images/` holds the uncropped generated JPEGs and is gitignored.
 
 ## Standing website requirements

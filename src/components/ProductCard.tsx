@@ -10,7 +10,7 @@ const inr = new Intl.NumberFormat("en-IN", {
 export default function ProductCard({ product, eager }: { product: Product; eager: boolean }) {
   return (
     <article className="product-card">
-      {product.image && <ProductPhoto image={product.image} name={`${product.name} (item ${product.id})`} eager={eager} />}
+      {product.image && <ProductPhoto image={product.image} eager={eager} />}
       <div className="product-copy">
         <span className="product-number">Item {String(product.id).padStart(2, "0")}</span>
         <h3>{product.name}</h3>

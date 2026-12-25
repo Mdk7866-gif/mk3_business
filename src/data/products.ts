@@ -1,7 +1,6 @@
 export type ProductImage = Readonly<{
   src: `/images/products/${string}.webp`;
   alt: string;
-  enlargedSrc?: `/images/products/${string}.webp`;
 }>;
 
 export type Product = Readonly<{

@@ -53,23 +53,10 @@ body {
 .product-rate { width: 100%; margin-top: auto; padding-top: .65rem; border-top: 1px solid var(--line); color: var(--accent); font-size: .86rem; }
 .product-rate strong { font-size: 1.45rem; font-weight: 680; font-variant-numeric: tabular-nums; }
 
-.photo-trigger { @apply relative block w-full; }
-.photo-trigger:focus-visible { outline-offset: -5px; z-index: 1; }
 .photo-frame { @apply relative grid w-full place-items-center overflow-hidden; aspect-ratio: 4 / 3; background: #ebece4; }
 .photo-frame img { object-fit: cover; }
 .photo-loading { opacity: 0; }
 .photo-status { color: var(--muted); font-size: .86rem; }
-.photo-zoom { @apply absolute bottom-3 right-3 grid size-9 place-items-center rounded-lg; color: var(--ink); background: var(--surface); }
-.photo-trigger:hover .photo-zoom { color: white; background: var(--accent); }
-.photo-dialog:not([open]) { display: none; }
-.photo-dialog { inset: 0; margin: auto; padding: 0; width: min(calc(100% - 1.5rem), 820px, max(15rem, calc((100dvh - 8rem) * 4 / 3))); max-height: calc(100dvh - 1.5rem); border: 1px solid var(--line); border-radius: 1rem; color: var(--ink); background: var(--surface); }
-.photo-dialog::backdrop { background: rgb(15 22 17 / .8); }
-body:has(.photo-dialog[open]) { overflow: hidden; }
-.photo-dialog-heading { @apply flex items-center justify-between gap-3 py-1 pl-4 pr-2; }
-.photo-dialog-heading h3 { font-weight: 650; }
-.photo-close { @apply grid size-11 shrink-0 place-items-center rounded-lg text-2xl; }
-.photo-close:hover { background: var(--wash); }
-.photo-dialog p { color: var(--muted); font-size: .82rem; padding: .6rem 1rem; }
 
 .terms { margin-top: clamp(1.5rem, 3vw, 2.25rem); padding: 1.1rem clamp(1rem, 3vw, 1.7rem); border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
 .terms ol { @apply mt-2 list-none; }

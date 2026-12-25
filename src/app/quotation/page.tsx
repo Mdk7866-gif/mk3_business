@@ -40,7 +40,7 @@ export default function QuotationPage() {
             <span className="currency-label">{products.length} items · Rates in INR</span>
           </div>
           {products.some(({ unit }) => unit === null) && <p className="catalogue-note">Please confirm measurement units before booking.</p>}
-          {products.some(({ image }) => image !== null) && <p className="catalogue-note">Photos are illustrative service references, not completed projects. Tap a photo to enlarge.</p>}
+          {products.some(({ image }) => image !== null) && <p className="catalogue-note">Photos are illustrative service references, not completed projects.</p>}
           <ul className="product-grid" role="list">
             {products.map((product, index) => <li key={product.id}><ProductCard product={product} eager={index === 0} /></li>)}
           </ul>
