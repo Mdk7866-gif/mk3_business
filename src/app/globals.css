@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --paper: #f9f7f2;
+  --surface: #fffefa;
+  --ink: #222820;
+  --muted: #575d52;
+  --line: #deded2;
+  --accent: #355442;
+  --wash: #eef1e8;
+}
+
+body {
+  @apply m-0 min-h-screen antialiased;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:where(a, button):focus-visible { outline: 2px solid #14664c; outline-offset: 4px; }
+:where(button) { cursor: pointer; }
+
+.shell { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+.site-header { border-bottom: 1px solid var(--line); background: var(--surface); }
+.site-header-inner { @apply flex min-h-[76px] items-center justify-between gap-4; }
+.business-lockup { @apply flex items-center gap-3; }
+.brand-mark { @apply grid shrink-0 place-items-center rounded-xl; }
+.brand-mark { width: 42px; height: 42px; color: #f1f5eb; background: var(--accent); }
+.business-name { font-weight: 650; font-size: .92rem; line-height: 1.25; }
+.business-tagline { color: var(--muted); font-size: .77rem; margin-top: 3px; }
+.header-phone { @apply hidden shrink-0 items-center gap-2 rounded-lg px-3 py-3 text-sm font-semibold sm:inline-flex; color: var(--accent); }
+.header-phone:hover { background: var(--wash); }
+
+.quotation-main { padding-block: clamp(2.15rem, 5vw, 4.15rem) calc(8rem + env(safe-area-inset-bottom)); }
+.quotation-heading { padding-bottom: clamp(1.65rem, 4vw, 3rem); }
+.eyebrow { @apply flex items-center gap-2.5 text-xs font-semibold uppercase; color: var(--accent); letter-spacing: .13em; }
+.eyebrow span { width: 20px; height: 1px; background: currentColor; }
+.quotation-heading h1 { font-size: clamp(2.2rem, 5.6vw, 4.1rem); font-weight: 630; line-height: 1.08; letter-spacing: -.055em; margin: .6rem 0 .6rem; }
+.quotation-summary { color: var(--muted); line-height: 1.55; }
+
+.catalogue { border-top: 1px solid var(--line); padding-top: 1.1rem; }
+.catalogue-heading { @apply mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1; }
+.catalogue h2, .terms h2 { font-size: 1.2rem; line-height: 1.3; font-weight: 650; letter-spacing: -.02em; }
+.currency-label { color: var(--accent); font-size: .78rem; font-weight: 650; }
+.catalogue-note { margin: -.35rem 0 1rem; color: var(--muted); font-size: .86rem; }
+.product-grid { @apply grid list-none grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3; }
+.product-grid li { min-width: 0; }
+.product-card { @apply flex h-full flex-col overflow-hidden rounded-2xl; border: 1px solid var(--line); background: var(--surface); }
+.product-copy { @apply flex flex-1 flex-col items-start px-5 py-4; }
+.product-number { margin-bottom: .4rem; color: var(--muted); font-size: .72rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+.product-copy h3 { font-size: 1.15rem; font-weight: 650; line-height: 1.3; letter-spacing: -.025em; }
+.product-copy p { color: var(--muted); font-size: .92rem; line-height: 1.55; margin: .4rem 0 1.1rem; }
+.product-rate { width: 100%; margin-top: auto; padding-top: .65rem; border-top: 1px solid var(--line); color: var(--accent); font-size: .86rem; }
+.product-rate strong { font-size: 1.45rem; font-weight: 680; font-variant-numeric: tabular-nums; }
+
+.photo-trigger { @apply relative block w-full; }
+.photo-trigger:focus-visible { outline-offset: -5px; z-index: 1; }
+.photo-frame { @apply relative grid w-full place-items-center overflow-hidden; aspect-ratio: 4 / 3; background: #ebece4; }
+.photo-frame img { object-fit: cover; }
+.photo-loading { opacity: 0; }
+.photo-status { color: var(--muted); font-size: .86rem; }
+.photo-zoom { @apply absolute bottom-3 right-3 grid size-9 place-items-center rounded-lg; color: var(--ink); background: var(--surface); }
+.photo-trigger:hover .photo-zoom { color: white; background: var(--accent); }
+.photo-dialog:not([open]) { display: none; }
+.photo-dialog { inset: 0; margin: auto; padding: 0; width: min(calc(100% - 1.5rem), 820px, max(15rem, calc((100dvh - 8rem) * 4 / 3))); max-height: calc(100dvh - 1.5rem); border: 1px solid var(--line); border-radius: 1rem; color: var(--ink); background: var(--surface); }
+.photo-dialog::backdrop { background: rgb(15 22 17 / .8); }
+body:has(.photo-dialog[open]) { overflow: hidden; }
+.photo-dialog-heading { @apply flex items-center justify-between gap-3 py-1 pl-4 pr-2; }
+.photo-dialog-heading h3 { font-weight: 650; }
+.photo-close { @apply grid size-11 shrink-0 place-items-center rounded-lg text-2xl; }
+.photo-close:hover { background: var(--wash); }
+.photo-dialog p { color: var(--muted); font-size: .82rem; padding: .6rem 1rem; }
+
+.terms { margin-top: clamp(1.5rem, 3vw, 2.25rem); padding: 1.1rem clamp(1rem, 3vw, 1.7rem); border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+.terms ol { @apply mt-2 list-none; }
+.terms li { @apply flex items-baseline gap-3; padding-block: .65rem; color: var(--muted); font-size: .94rem; line-height: 1.55; }
+.terms li + li { border-top: 1px solid var(--line); }
+.terms li span { color: var(--accent); font-weight: 650; font-size: .74rem; font-variant-numeric: tabular-nums; }
+
+.business-details { margin-top: 1.6rem; padding: .2rem .1rem 0; }
+.business-details h2 { font-size: 1.05rem; font-weight: 650; }
+.business-details address, .business-tax { color: var(--muted); font-size: .87rem; line-height: 1.55; margin-top: .4rem; font-style: normal; overflow-wrap: anywhere; }
+.business-details a { color: var(--accent); text-decoration: underline; text-underline-offset: .15em; }
+.business-tax strong { margin-right: .25rem; }
+
+.floating-contact {
+  @apply fixed z-10 flex flex-col items-center;
+  gap: .4rem;
+  inset-inline-end: max(.65rem, env(safe-area-inset-right));
+  bottom: max(.65rem, env(safe-area-inset-bottom));
+}
+.floating-contact a {
+  @apply grid size-[2.8rem] place-items-center rounded-full text-white;
+  border: 2px solid var(--surface);
+  box-shadow: 0 .2rem .7rem rgb(30 48 35 / .25);
+}
+.floating-contact a:hover { filter: brightness(.9); }
+.contact-call { background: #16813e; }
+.contact-call svg { width: 1.42rem; height: 1.42rem; }
+.floating-contact .contact-whatsapp { width: 3.15rem; height: 3.15rem; background: #087b47; }
+.contact-whatsapp svg { width: 1.65rem; height: 1.65rem; }
+@media (min-width: 640px) {
+  .floating-contact { inset-inline-end: max(.85rem, env(safe-area-inset-right)); bottom: max(1.1rem, env(safe-area-inset-bottom)); }
+}
