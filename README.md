@@ -4,7 +4,7 @@
 
 **Status:** `/` redirects to `/quotation`. The page shows all 21 numbered rate lines for **MUSTAK ISHAMOHAMMAD KHAN**, the two quotation terms, and the supplied business details (including GSTIN). All four Patta Reiling entries retain their separate prices. No quotation number or date is displayed on the web page. A fixed, dark-green **Download PDF** button with a white label and icon at the lower left downloads a public copy of the original quotation, which keeps its number, date, and rate table but removes the bank and standalone PAN details and the external verification QR/link. The original file in Downloads is unchanged. Site-wide, icon-only WhatsApp and call buttons are fixed at the lower right, stacked with WhatsApp above Phone, like the Mehendi demo. Both use **+91 9979174216**.
 
-**Catalogue cards:** Show the inline photo, item number, service name, and price. Photos are not clickable and there is no enlargement dialog. Extra descriptive copy stays hidden until the user provides the details they want displayed.
+**Catalogue cards:** Show the inline photo, item number, service name, and price with its measurement unit. Patta Reiling items 2, 4, 6, and 19 are priced per running foot; the other 17 are priced per square foot. Units are editable per item in `src/data/products.ts`. The downloadable source quotation has not been changed to add units. Photos are not clickable and there is no enlargement dialog. Extra descriptive copy stays hidden until the user provides the details they want displayed.
 
 **Scope:** Frontend only. No backend, database, Supabase, auth, admin, personalized quotation, or e-commerce. The catalogue is pre-rendered; custom client-side JS is limited to photo loading/error states and PDF download feedback.
 
@@ -12,7 +12,7 @@
 
 **Photo interpretations to confirm:** C.F.G. is shown as a fibre-tile grid; 3x3 and 3x4 are not reliably distinguishable in perspective (1, 3). The four Patta Reiling photos show increasingly elaborate perimeter borders, not confirmed rate differences (2, 4, 6, 19). Gypsum Expert Section is shown as exposed metal framing, without Gyproc branding (7). Ceiling Level is a laser-level check (12). Groove Dhar Round is a rounded cove groove (14). Flooring Sheet is cement-fibre sheet on a floor (17). Light Gala is an empty lighting recess (20), and Profile Light Reiling is an aluminum channel (21).
 
-**Still unconfirmed:** Measurement units remain `null` for every item. Confirm the photo interpretations above before treating any image as the exact service.
+**Still unconfirmed:** Confirm the photo interpretations above before treating any image as the exact service.
 
 ## Local development
 
